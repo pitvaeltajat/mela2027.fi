@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mela 2027 — väripaletti</title>
+<style>
+  :root { --navy:#152238; --cream:#f4efe5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         color:#152238; background:#f4efe5; }
+  header.page { background:var(--navy); color:var(--cream); padding:1rem 1.5rem;
+     display:flex; align-items:center; justify-content:space-between; gap:1rem; position:sticky; top:0; z-index:5; }
+  header.page b { font-size:1.4rem; letter-spacing:.06em; }
+  header.page .nav { display:flex; gap:1.2rem; align-items:center; }
+  header.page .nav em { font-style:normal; background:#c90031; color:var(--cream);
+     padding:.35rem .9rem; border-radius:999px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  h1 { font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 .3rem; }
+  .sub { color:#41506b; max-width:70ch; }
+  h2 { margin:2.5rem 0 1rem; font-size:1.4rem; }
+  .hint { background:#fffdf9; border:1px solid rgba(21,34,56,.16); border-radius:12px;
+     padding:.9rem 1.1rem; max-width:75ch; }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.86em; }
+  .grid { display:grid; gap:.8rem; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+  .cand { text-align:left; background:#fffdf9; border:2px solid rgba(21,34,56,.14);
+     border-radius:14px; padding:.55rem; cursor:pointer; font:inherit; color:inherit; }
+  .cand:hover { border-color:var(--navy); }
+  .cand.active { border-color:#c90031; box-shadow:0 0 0 3px rgba(201,0,49,.18); }
+  .mini { display:flex; flex-direction:column; gap:.4rem; border-radius:9px; padding:.7rem .8rem; }
+  .mini b { color:var(--cream); letter-spacing:.08em; font-size:1.15rem; }
+  .mini .mnav { color:var(--cream); opacity:.92; font-size:.82rem; }
+  .mini .mnav em { font-style:normal; color:#fff; }
+  .meta { display:flex; flex-direction:column; gap:.15rem; padding:.6rem .35rem .2rem; }
+  .meta .cr { font-size:.82rem; color:#41506b; }
+  .meta i { font-style:normal; font-weight:600; }
+  .meta i.AAA { color:#0b6e4f; } .meta i.AA { color:#2a78c6; }
+  .meta i.AA-L { color:#b06a00; } .meta i.× { color:#c90031; }
+  .scale { margin:1.4rem 0; }
+  .scale h3 { margin:0 0 .5rem; }
+  .scale .base { color:#6b7688; font-weight:400; font-size:.85rem; }
+  .steps { display:flex; flex-wrap:wrap; gap:6px; }
+  .step { display:flex; flex-direction:column; gap:4px; align-items:center; }
+  .step .sw { width:82px; height:56px; border-radius:8px; display:flex; align-items:center;
+     justify-content:center; font-weight:600; font-size:.82rem; }
+  .step code { font-size:.68rem; color:#6b7688; }
+  .live { border-radius:16px; overflow:hidden; border:1px solid rgba(21,34,56,.16); }
+  .live .hero { background:var(--navy); color:var(--cream); padding:2.2rem 1.5rem; }
+  .live .hero h2 { color:var(--cream); margin:0 0 .4rem; font-size:1.7rem; }
+  .live .hero p { margin:0 0 1rem; opacity:.9; max-width:50ch; }
+  .live .btns { display:flex; gap:.6rem; flex-wrap:wrap; }
+  .live .btns a { text-decoration:none; padding:.55rem 1.1rem; border-radius:999px; font-weight:600; }
+  .live .b1 { background:#c90031; color:var(--cream); }
+  .live .b2 { border:2px solid var(--cream); color:var(--cream); }
+  .live .body { background:var(--cream); padding:1.4rem 1.5rem; }
+  .live .body h3 { color:var(--navy); margin:0 0 .3rem; }
+  .live .body a { color:#2a78c6; }
+</style></head>
+<body>
+<header class="page">
+  <b>MELA</b>
+  <span class="nav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span>
+</header>
+<div class="wrap">
+  <h1>Mela 2027 — väripaletti</h1>
+  <p class="sub">Vaihtoehtoja pääväriksi (navy) ja sävyasteikkoja muille väreille.
+  Klikkaa navy-vaihtoehtoa — yläpalkki ja esikatselu päivittyvät. Teksti ja logo
+  ovat aina taustan cream-väriä.</p>
+
+  <div class="hint">Konventiot: navy-ehdokkaat on nimetty sävyn mukaan ja niiden
+  kontrasti cream-tekstiin on laskettu WCAG-asteikolla (AAA ≥ 7:1, AA ≥ 4.5:1,
+  AA Large ≥ 3:1). Muut värit on esitetty 50–900-asteikkona (vaalennus- ja
+  tummennusaskelin), mikä on yleinen design-token-käytäntö.</div>
+
+  <h2>Live-esikatselu</h2>
+  <div class="live">
+    <div class="hero">
+      <h2 id="pvName">Baltic #152238</h2>
+      <p>Yläpalkin teksti ja logo käyttävät aina taustan cream-väriä.</p>
+      <div class="btns"><a class="b1" href="#">Ilmoittaudu</a>
+        <a class="b2" href="#">Lataa leirikirje</a></div>
+    </div>
+    <div class="body">
+      <h3>Osallistumismaksut</h3>
+      <p>Leirimaksu 190 € · <a href="#">mela2027.fi/ilmoittaudu</a></p>
+    </div>
+  </div>
+
+  <h2>Navy-vaihtoehdot (pääväri)</h2>
+  <div class="grid" id="navies"><button class="cand" data-navy="#0b1220" data-name="Midnight">
+      <span class="mini" style="background:#0b1220"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Midnight</b><code>#0b1220</code>
+        <span class="cr">cream-on-navy 16.34:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#101a2e" data-name="Ink">
+      <span class="mini" style="background:#101a2e"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Ink</b><code>#101a2e</code>
+        <span class="cr">cream-on-navy 15.15:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#152238" data-name="Baltic">
+      <span class="mini" style="background:#152238"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Baltic</b><code>#152238</code>
+        <span class="cr">cream-on-navy 13.91:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#1b2a4a" data-name="Harbor">
+      <span class="mini" style="background:#1b2a4a"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Harbor</b><code>#1b2a4a</code>
+        <span class="cr">cream-on-navy 12.41:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#1e3352" data-name="Fjord">
+      <span class="mini" style="background:#1e3352"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Fjord</b><code>#1e3352</code>
+        <span class="cr">cream-on-navy 11.1:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#1d3557" data-name="Cobalt">
+      <span class="mini" style="background:#1d3557"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Cobalt</b><code>#1d3557</code>
+        <span class="cr">cream-on-navy 10.78:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#24324d" data-name="Steel">
+      <span class="mini" style="background:#24324d"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Steel</b><code>#24324d</code>
+        <span class="cr">cream-on-navy 11.18:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#20395e" data-name="Denim">
+      <span class="mini" style="background:#20395e"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Denim</b><code>#20395e</code>
+        <span class="cr">cream-on-navy 10.13:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#221d60" data-name="Indigo">
+      <span class="mini" style="background:#221d60"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Indigo</b><code>#221d60</code>
+        <span class="cr">cream-on-navy 12.97:1 <i class="AAA">AAA</i></span></span>
+    </button><button class="cand" data-navy="#273469" data-name="Royal">
+      <span class="mini" style="background:#273469"><b>MELA</b>
+        <span class="mnav">Etusivu · Ajankohta · <em>Ilmoittaudu</em></span></span>
+      <span class="meta"><b>Royal</b><code>#273469</code>
+        <span class="cr">cream-on-navy 10.29:1 <i class="AAA">AAA</i></span></span>
+    </button></div>
+
+  <h2>Muut värit — sävyasteikot</h2>
+  <div class="scale"><h3>Cream (bg) <span class="base">#f4efe5</span></h3><div class="steps"><div class="step"><div class="sw" style="background:#fefefd;color:#152238">50</div><code>#fefefd</code></div><div class="step"><div class="sw" style="background:#fdfcfa;color:#152238">100</div><code>#fdfcfa</code></div><div class="step"><div class="sw" style="background:#fbf9f5;color:#152238">200</div><code>#fbf9f5</code></div><div class="step"><div class="sw" style="background:#f9f6f0;color:#152238">300</div><code>#f9f6f0</code></div><div class="step"><div class="sw" style="background:#f6f2ea;color:#152238">400</div><code>#f6f2ea</code></div><div class="step"><div class="sw" style="background:#f4efe5;color:#152238">500</div><code>#f4efe5</code></div><div class="step"><div class="sw" style="background:#c8c4bc;color:#152238">600</div><code>#c8c4bc</code></div><div class="step"><div class="sw" style="background:#a19e97;color:#f4efe5">700</div><code>#a19e97</code></div><div class="step"><div class="sw" style="background:#7a7872;color:#f4efe5">800</div><code>#7a7872</code></div><div class="step"><div class="sw" style="background:#53514e;color:#f4efe5">900</div><code>#53514e</code></div></div></div><div class="scale"><h3>Red <span class="base">#c90031</span></h3><div class="steps"><div class="step"><div class="sw" style="background:#fbebef;color:#152238">50</div><code>#fbebef</code></div><div class="step"><div class="sw" style="background:#f5d1da;color:#152238">100</div><code>#f5d1da</code></div><div class="step"><div class="sw" style="background:#ea9eb1;color:#152238">200</div><code>#ea9eb1</code></div><div class="step"><div class="sw" style="background:#e06b88;color:#f4efe5">300</div><code>#e06b88</code></div><div class="step"><div class="sw" style="background:#d4335a;color:#f4efe5">400</div><code>#d4335a</code></div><div class="step"><div class="sw" style="background:#c90031;color:#f4efe5">500</div><code>#c90031</code></div><div class="step"><div class="sw" style="background:#a50028;color:#f4efe5">600</div><code>#a50028</code></div><div class="step"><div class="sw" style="background:#850020;color:#f4efe5">700</div><code>#850020</code></div><div class="step"><div class="sw" style="background:#640018;color:#f4efe5">800</div><code>#640018</code></div><div class="step"><div class="sw" style="background:#440011;color:#f4efe5">900</div><code>#440011</code></div></div></div><div class="scale"><h3>Blue <span class="base">#2a78c6</span></h3><div class="steps"><div class="step"><div class="sw" style="background:#eef4fa;color:#152238">50</div><code>#eef4fa</code></div><div class="step"><div class="sw" style="background:#d9e7f5;color:#152238">100</div><code>#d9e7f5</code></div><div class="step"><div class="sw" style="background:#aecce9;color:#152238">200</div><code>#aecce9</code></div><div class="step"><div class="sw" style="background:#83b1de;color:#152238">300</div><code>#83b1de</code></div><div class="step"><div class="sw" style="background:#5593d1;color:#f4efe5">400</div><code>#5593d1</code></div><div class="step"><div class="sw" style="background:#2a78c6;color:#f4efe5">500</div><code>#2a78c6</code></div><div class="step"><div class="sw" style="background:#2262a2;color:#f4efe5">600</div><code>#2262a2</code></div><div class="step"><div class="sw" style="background:#1c4f83;color:#f4efe5">700</div><code>#1c4f83</code></div><div class="step"><div class="sw" style="background:#153c63;color:#f4efe5">800</div><code>#153c63</code></div><div class="step"><div class="sw" style="background:#0e2943;color:#f4efe5">900</div><code>#0e2943</code></div></div></div><div class="scale"><h3>Brown <span class="base">#3d1102</span></h3><div class="steps"><div class="step"><div class="sw" style="background:#efeceb;color:#152238">50</div><code>#efeceb</code></div><div class="step"><div class="sw" style="background:#dcd4d1;color:#152238">100</div><code>#dcd4d1</code></div><div class="step"><div class="sw" style="background:#b5a59f;color:#f4efe5">200</div><code>#b5a59f</code></div><div class="step"><div class="sw" style="background:#8e756c;color:#f4efe5">300</div><code>#8e756c</code></div><div class="step"><div class="sw" style="background:#644135;color:#f4efe5">400</div><code>#644135</code></div><div class="step"><div class="sw" style="background:#3d1102;color:#f4efe5">500</div><code>#3d1102</code></div><div class="step"><div class="sw" style="background:#320e02;color:#f4efe5">600</div><code>#320e02</code></div><div class="step"><div class="sw" style="background:#280b01;color:#f4efe5">700</div><code>#280b01</code></div><div class="step"><div class="sw" style="background:#1e0801;color:#f4efe5">800</div><code>#1e0801</code></div><div class="step"><div class="sw" style="background:#150601;color:#f4efe5">900</div><code>#150601</code></div></div></div><div class="scale"><h3>Peach <span class="base">#f6ca91</span></h3><div class="steps"><div class="step"><div class="sw" style="background:#fefbf6;color:#152238">50</div><code>#fefbf6</code></div><div class="step"><div class="sw" style="background:#fdf5eb;color:#152238">100</div><code>#fdf5eb</code></div><div class="step"><div class="sw" style="background:#fcebd5;color:#152238">200</div><code>#fcebd5</code></div><div class="step"><div class="sw" style="background:#fae0bf;color:#152238">300</div><code>#fae0bf</code></div><div class="step"><div class="sw" style="background:#f8d5a7;color:#152238">400</div><code>#f8d5a7</code></div><div class="step"><div class="sw" style="background:#f6ca91;color:#152238">500</div><code>#f6ca91</code></div><div class="step"><div class="sw" style="background:#caa677;color:#152238">600</div><code>#caa677</code></div><div class="step"><div class="sw" style="background:#a28560;color:#f4efe5">700</div><code>#a28560</code></div><div class="step"><div class="sw" style="background:#7b6548;color:#f4efe5">800</div><code>#7b6548</code></div><div class="step"><div class="sw" style="background:#544531;color:#f4efe5">900</div><code>#544531</code></div></div></div>
+</div>
+<script>
+  const root=document.documentElement;
+  const pv=document.getElementById('pvName');
+  document.querySelectorAll('.cand').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.cand').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      root.style.setProperty('--navy', b.dataset.navy);
+      pv.textContent = b.dataset.name + ' ' + b.dataset.navy;
+    });
+  });
+</script>
+</body></html>

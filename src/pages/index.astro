@@ -3,9 +3,154 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Etusivu">
-  <h1>Mela 2027</h1>
-  <h2>Pitkäjärven Vaeltajien 50-v juhlaleiri</h2>
-  <p>
-    Sivu on työn alla, lisätietoa luvassa pian! 
-  </p>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="wrap">
+      <img class="logo" src="/brand/mela-logo.svg" alt="Mela 2027" />
+      <p class="kicker">Pitkäjärven Vaeltajien 50-v juhlaleiri</p>
+      <h1>Melo itsesi kesän suurimpaan seikkailuun</h1>
+     
+      <div class="actions">
+        <a class="btn btn-primary" href="/ilmoittaudu">Ilmoittaudu leirille</a>
+        <a class="btn btn-secondary" href="/docs/mela-2027-leirikirje-1.pdf"
+          >1. leirikirje (PDF)</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ajankohta">
+    <div class="wrap">
+      <div class="section-head">
+        
+        <h2>Ajankohta ja paikka</h2>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Leiriajat</h3>
+          <ul class="schedule">
+            <li>
+              <span class="date">1.–4.7.</span>
+              <span class="desc">Lyhyt leiri (sudenpennut)</span>
+            </li>
+            <li>
+              <span class="date">1.–8.7.</span>
+              <span class="desc">Pitkä leiri (muut ikäkaudet)</span>
+            </li>
+            <li>
+              <span class="date">4.7.2027</span>
+              <span class="desc">Vierailupäivä</span>
+            </li>
+            <li>
+              <span class="date">29.6.–1.7.</span>
+              <span class="desc">Rakennusleiri (johtajaikäiset)</span>
+            </li>
+            <li>
+              <span class="date">8.–9.7.</span>
+              <span class="desc">Purkuleiri (johtajaikäiset)</span>
+            </li>
+            <li>
+              <span class="date">Joustava</span>
+              <span class="desc"
+                >Päiväleiri haluamaksesi ajaksi</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Leiripaikka</h3>
+          <p>
+            Leiri järjestetään Kotkan saaristossa, Kuutsalon Santarannan
+            leirialueella. Paikka on vanhemmille pitvalaisille tuttu Tursas 2017
+            -leiriltä.
+          </p>
+          <p>
+            Alueelta löytyvät valmiina huussit, sauna ja keittokatos — muut
+            tarvittavat rakennelmat rakennamme itse rakennusleirillä.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hinta">
+    <div class="wrap">
+      <div class="section-head">
+        
+        <h2>Leirimaksu</h2>
+      </div>
+      <div class="price-grid">
+        <div class="price-tile">
+          <span class="amount">120 €</span>
+          <span class="label">Lyhyt leiri</span>
+        </div>
+        <div class="price-tile">
+          <span class="amount">190 €</span>
+          <span class="label">Pitkä leiri</span>
+        </div>
+        <div class="price-tile">
+          <span class="amount">30 €</span>
+          <span class="label">Päiväleiri / vrk</span>
+        </div>
+      </div>
+      <p class="note">
+        Alle 3-vuotiaat lapset vanhempien seurassa ilmaiseksi, 3–6-vuotiaat
+        puoleen hintaan.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="ilmoittautuminen">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ilmoittautuminen</span>
+        <h2>Ilmoittautuminen on auki 1.1.–31.5.2027</h2>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <h3>Missä</h3>
+          <p>
+            Ilmoittautuminen tapahtuu PitVan Kontti-verkkokaupassa osoitteessa
+            <a href="/ilmoittaudu">mela2027.fi/ilmoittaudu</a>.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Näin se etenee</h3>
+          <p>
+            Saat ilmoittautumisen jälkeen sähköpostiisi laskun, ja
+            ilmoittautuminen vahvistuu, kun lasku on maksettu. Ilmoittautumisen
+            voi perua maksutta 31.5. asti.
+          </p>
+        </div>
+      </div>
+      <p class="note">
+        Vierailupäivän ilmoittautuminen avautuu myöhemmin keväällä, ja siitä
+        tiedotetaan erikseen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="lisatietoa">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lisätietoa</span>
+        <h2>Miten tästä eteenpäin</h2>
+      </div>
+      <p class="lead">
+        Toinen leirikirje lähetetään ilmoittautumisen päätyttyä kaikille
+        ilmoittautuneille. Se sisältää esimerkiksi pakkauslistan sekä leirille
+        lähdön ja paluun tarkemmat aikataulut.
+      </p>
+      <div class="contact">
+        <h3>Kysyttävää?</h3>
+        <p>Ryhmien johtajat ja leirinjohtaja vastaavat mielellään.</p>
+        <p>
+          <strong>Ville Vuori</strong><br />
+          <a href="tel:+358405681520">040 5681520</a> ·
+          <a href="mailto:ville.vuori@pitva.fi">ville.vuori@pitva.fi</a>
+        </p>
+      </div>
+    </div>
+  </section>
 </Layout>
