@@ -32,7 +32,7 @@ public/            # static assets served as-is
 src/
   layouts/Layout.astro
   pages/index.astro
-amplify.yml        # AWS Amplify build spec
+amplify.jsonc      # AWS Amplify (Gen 3) app + deploy config
 ```
 
 ## Adding content
@@ -48,22 +48,22 @@ amplify.yml        # AWS Amplify build spec
   ```
 
   Astro generates a static redirect page that works locally and on any host.
-  For a true HTTP 301/302 (better for SEO), configure the rule at the host
-  instead — see below.
+  For a true HTTP `301`/`302` at the CDN edge, also add the same path to
+  `routes` in `amplify.jsonc` (see below).
 
 ## Deploying to AWS Amplify
 
 1. Push this repository to GitHub.
 2. In the AWS Amplify console choose **Host a web app** → connect the repo and
    branch (`main`).
-3. Amplify auto-detects `amplify.yml`. The build installs pnpm, runs
-   `pnpm install --frozen-lockfile && pnpm run build`, and publishes `dist/`.
+3. Amplify (Gen 3) reads `amplify.jsonc`. The `deploy` block runs
+   `pnpm install --frozen-lockfile` and `pnpm run build`, then uploads
+   `dist/` (the static site output).
 4. Add the custom domain `mela2027.fi`: **App settings → Domain management**.
    Amplify provisions the TLS certificate; point DNS at the generated records
    (or use a Route53 hosted zone).
 
-Redirects defined in `astro.config.mjs` are part of the build output. If you
-want edge-level HTTP `301`/`302` redirects instead, configure them in the
-Amplify console under **App settings → Rewrites and redirects** (classic
-Amplify Hosting), or in `routes` in `amplify.jsonc` if the app uses the new
-AWS Amplify. Those host rules do not apply to local `pnpm dev`/`preview`.
+Edge redirects and rewrites live in the `routes` block of `amplify.jsonc`
+(pattern → `{ "to", "status" }`). The Astro `redirects` config is a fallback
+that also works locally; `routes` takes precedence and returns a real HTTP
+`301`/`302`. Host rules do not apply to local `pnpm dev`/`preview`.
