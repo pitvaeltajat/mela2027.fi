@@ -11,15 +11,16 @@ Static website for the Mela 2027 scout camp, built with
 
 ## Requirements
 
-- Node.js 20+ (an `.nvmrc` friendly version is not pinned; use a current LTS)
+- Node.js 20+
+- [pnpm](https://pnpm.io) 10 (pinned via the `packageManager` field)
 
 ## Local development
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
-npm run preview  # serve the production build locally
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # outputs to dist/
+pnpm preview  # serve the production build locally
 ```
 
 ## Project structure
@@ -55,8 +56,8 @@ amplify.yml        # AWS Amplify build spec
 1. Push this repository to GitHub.
 2. In the AWS Amplify console choose **Host a web app** → connect the repo and
    branch (`main`).
-3. Amplify auto-detects `amplify.yml`. The build runs `npm ci && npm run build`
-   and publishes `dist/`.
+3. Amplify auto-detects `amplify.yml`. The build installs pnpm, runs
+   `pnpm install --frozen-lockfile && pnpm run build`, and publishes `dist/`.
 4. Add the custom domain `mela2027.fi`: **App settings → Domain management**.
    Amplify provisions the TLS certificate; point DNS at the generated records
    (or use a Route53 hosted zone).
@@ -65,4 +66,4 @@ Redirects defined in `astro.config.mjs` are part of the build output. If you
 want edge-level HTTP `301`/`302` redirects instead, configure them in the
 Amplify console under **App settings → Rewrites and redirects** (classic
 Amplify Hosting), or in `routes` in `amplify.jsonc` if the app uses the new
-AWS Amplify. Those host rules do not apply to local `npm run dev`/`preview`.
+AWS Amplify. Those host rules do not apply to local `pnpm dev`/`preview`.
