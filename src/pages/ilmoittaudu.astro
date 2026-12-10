@@ -1,0 +1,149 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Ilmoittautuminen">
+  <section class="section">
+    <div class="wrap countdown-wrap">
+      <span class="eyebrow">Ilmoittautuminen</span>
+      <h1>Ilmoittautuminen aukeaa 1.1.2027</h1>
+      
+
+      <div class="countdown" id="countdown" aria-live="polite">
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="days">–</span>
+          <span class="countdown-label">päivää</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="hours">–</span>
+          <span class="countdown-label">tuntia</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="minutes">–</span>
+          <span class="countdown-label">minuuttia</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-unit="seconds">–</span>
+          <span class="countdown-label">sekuntia</span>
+        </div>
+      </div>
+
+      <p class="note" id="countdown-open" hidden>
+        Ilmoittautuminen on nyt auki. Tervetuloa mukaan!
+      </p>
+
+      <p class="countdown-back">
+        <a class="btn btn-secondary" href="/">Takaisin etusivulle</a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .countdown-wrap {
+    max-width: 46rem;
+    text-align: center;
+  }
+
+  .countdown-wrap h1 {
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    margin-inline: auto;
+    max-width: 20ch;
+  }
+
+  .countdown-wrap .lead {
+    margin-inline: auto;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+
+  .countdown-unit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 0.75rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .countdown-value {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1;
+    color: var(--mela-navy);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-label {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--mela-red);
+  }
+
+  .countdown-back {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 46rem) {
+    .countdown {
+      margin: 1.75rem 0;
+    }
+
+    .countdown-unit {
+      padding: 0.9rem 0.5rem;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .countdown {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
+</style>
+
+<script>
+  const target = new Date("2027-01-01T00:00:00+02:00").getTime();
+  const el = document.getElementById("countdown");
+  const openNote = document.getElementById("countdown-open");
+
+  const setUnit = (unit, value) => {
+    const node = document.querySelector(`[data-unit="${unit}"]`);
+    if (node) node.textContent = String(value).padStart(2, "0");
+  };
+
+  const tick = () => {
+    const diff = target - Date.now();
+
+    if (diff <= 0) {
+      setUnit("days", 0);
+      setUnit("hours", 0);
+      setUnit("minutes", 0);
+      setUnit("seconds", 0);
+      if (el) el.hidden = true;
+      if (openNote) openNote.hidden = false;
+      return;
+    }
+
+    const seconds = Math.floor(diff / 1000);
+    setUnit("days", Math.floor(seconds / 86400));
+    setUnit("hours", Math.floor((seconds % 86400) / 3600));
+    setUnit("minutes", Math.floor((seconds % 3600) / 60));
+    setUnit("seconds", seconds % 60);
+  };
+
+  tick();
+  setInterval(tick, 1000);
+</script>

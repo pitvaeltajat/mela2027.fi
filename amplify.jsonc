@@ -1,11 +1,9 @@
 {
-  "name": "mela2027-fi",
-  "deploy": {
-    "install": "pnpm install --frozen-lockfile",
-    "build": "pnpm run build",
-    "output_directory": "dist"
-  },
-  "routes": {
-    "/ilmoittaudu": { "to": "https://example.com/registration", "status": 302 }
-  }
+	"name": "mela2027-fi",
+	"deploy": {
+		"install": "pnpm install --frozen-lockfile",
+		"build": "pnpm run build",
+		"output_directory": "dist",
+	},
+	"routes": {},
 }

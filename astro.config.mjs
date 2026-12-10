@@ -6,8 +6,8 @@ export default defineConfig({
     format: "directory",
   },
   // Redirects work locally and on any host (Amplify, Netlify, etc.).
-  // Change the target to the real registration portal before launch.
+  // /ilmoittaudu is now a countdown page until registration opens 1.1.2027.
   redirects: {
-    "/ilmoittaudu": "https://example.com/registration",
+    "/leirikirje1": "/docs/mela-2027-leirikirje-1.pdf",
   },
 });
