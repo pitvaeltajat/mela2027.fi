@@ -8,11 +8,13 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  tentacle?: boolean;
 }
 
 const {
   title,
   description = "Pitkäjärven Vaeltajien kesäleiri 1.–8.7.2027 Kotkan saaristossa.",
+  tentacle = false,
 } = Astro.props;
 ---
 
@@ -31,7 +33,18 @@ const {
         <a class="brand" href="/" aria-label="Mela 2027 – etusivu">
           <img src="/brand/mela-logo-light.svg" alt="Mela 2027" />
         </a>
-        <nav class="nav" aria-label="Päävalikko">
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Avaa valikko"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <nav class="nav" id="primary-nav" aria-label="Päävalikko">
           <a href="#ajankohta">Ajankohta</a>
           <a href="#ilmoittautuminen">Ilmoittautuminen</a>
           <a href="/docs/mela-2027-leirikirje-1.pdf">Leirikirje</a>
@@ -45,11 +58,34 @@ const {
     </main>
 
     <footer class="site-footer">
+      {tentacle && (
+        <div class="tentacle-clip" aria-hidden="true">
+          <img class="tentacle" src="/brand/mela-tentacle.svg" alt="" />
+        </div>
+      )}
       <div class="wrap">
         <strong>Melalla nähdään!</strong>
         <span>© Pitkäjärven Vaeltajat</span>
         
       </div>
     </footer>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
+      const header = document.querySelector<HTMLElement>(".site-header");
+
+      toggle?.addEventListener("click", () => {
+        const open = header?.classList.toggle("nav-open") ?? false;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Sulje valikko" : "Avaa valikko");
+      });
+
+      document.querySelectorAll("#primary-nav a").forEach((link) => {
+        link.addEventListener("click", () => {
+          header?.classList.remove("nav-open");
+          toggle?.setAttribute("aria-expanded", "false");
+        });
+      });
+    </script>
   </body>
 </html>

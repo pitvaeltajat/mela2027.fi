@@ -2,26 +2,25 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Etusivu">
+<Layout title="Etusivu" tentacle>
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-grain" aria-hidden="true"></div>
     <div class="wrap">
-      <img class="logo" src="/brand/mela-logo.svg" alt="Mela 2027" />
       <p class="kicker">Pitkäjärven Vaeltajien 50-v juhlaleiri</p>
+      <img class="logo" src="/brand/mela-logo.svg" alt="Mela 2027" />
       <h1>Melo itsesi kesän suurimpaan seikkailuun</h1>
      
       <div class="actions">
         <a class="btn btn-primary" href="/ilmoittaudu">Ilmoittaudu leirille</a>
-        <a class="btn btn-secondary" href="/docs/mela-2027-leirikirje-1.pdf"
-          >1. leirikirje (PDF)</a
-        >
+        
       </div>
     </div>
   </section>
 
   <section class="section" id="ajankohta">
     <div class="wrap">
+      <div class="box">
       <div class="section-head">
         
         <h2>Ajankohta ja paikka</h2>
@@ -63,11 +62,13 @@ import Layout from "../layouts/Layout.astro";
           
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="hinta">
     <div class="wrap">
+      <div class="box">
       <div class="section-head">
         
         <h2>Leirimaksu</h2>
@@ -90,11 +91,13 @@ import Layout from "../layouts/Layout.astro";
         Alle 3-vuotiaat lapset vanhempien seurassa ilmaiseksi, 3–6-vuotiaat
         puoleen hintaan.
       </p>
+      </div>
     </div>
   </section>
 
   <section class="section" id="ilmoittautuminen">
     <div class="wrap">
+      <div class="box">
       <div class="section-head">
         <span class="eyebrow">Ilmoittautuminen</span>
         <h2>Ilmoittautuminen on auki 1.1.–31.5.2027</h2>
@@ -111,11 +114,13 @@ import Layout from "../layouts/Layout.astro";
         Vierailupäivän ilmoittautuminen avautuu myöhemmin keväällä, ja siitä
         tiedotetaan erikseen.
       </p>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="lisatietoa">
+  <section class="section section-tentacle" id="lisatietoa">
     <div class="wrap">
+      <div class="box">
       <div class="section-head">
         <h2>Lisätiedot</h2>
       </div>
@@ -132,6 +137,7 @@ import Layout from "../layouts/Layout.astro";
           <strong>Leirinjohtaja Ville Vuori</strong><br />
           <a href="tel:+358405681520">040 5681520</a> · <a href="mailto:ville.vuori@pitva.fi">ville.vuori@pitva.fi</a>
         </p>
+      </div>
       </div>
     </div>
   </section>
