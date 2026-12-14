@@ -1,0 +1,761 @@
+/* ============================================================
+   Mela 2027 — brand theme
+   Palette + type extracted from "Mela graafinen ilme.pdf"
+   ============================================================ */
+
+:root {
+	/* Päävärit (primary) */
+	--mela-navy: #20395e; /* Pääväri tumma */
+	--mela-cream: #f4efe5; /* Pääväri vaalea */
+
+	/* Kontrasvärit (contrast) */
+	--mela-red: #c90031; /* Kontrasväri 1 */
+	--mela-blue: #2a78c6; /* Kontrasväri 2 & 4 */
+	--mela-brown: #3d1102; /* Kontrasväri 3 */
+	--mela-peach: #f6ca91; /* accent from illustrations */
+
+	/* Type: headings Argentum Sans, body Carlito */
+	--font-heading: 'Argentum Sans', system-ui, -apple-system, sans-serif;
+	--font-body: 'Carlito', system-ui, -apple-system, sans-serif;
+
+	/* Semantic tokens */
+	--ink: var(--mela-navy);
+	--muted: var(--mela-navy);
+	--bg: var(--mela-cream);
+	--surface: #fffdf9;
+	--surface-warm: #fbf9f5;
+	--border: color-mix(in srgb, var(--mela-navy) 16%, transparent);
+	--radius: 16px;
+	--radius-sm: 10px;
+	--maxw: 66rem;
+	--shadow: 0 1px 2px rgba(32, 57, 94, 0.05), 0 10px 24px -22px rgba(32, 57, 94, 0.3);
+	--shadow-hover: 0 1px 3px rgba(32, 57, 94, 0.08), 0 12px 26px -20px rgba(32, 57, 94, 0.32);
+
+	/* Hero background picture (from reference/) */
+	--hero-image: url('/brand/hero.jpg');
+
+	/* Film-grain overlay (tiled SVG noise) */
+	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+	/* Fishnet (verkko) texture, tiled from the brand asset in public/brand */
+	--net: url('/brand/verkko.webp');
+	--net-size: 900px;
+
+	/* Text colour on red/CTA backgrounds */
+	--on-accent: var(--mela-cream);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5.5rem;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	color: var(--ink);
+	background-color: var(--bg);
+	background-image: var(--net);
+	background-size: var(--net-size);
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+main {
+	flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-heading);
+	font-weight: 500;
+	line-height: 1.15;
+	color: var(--mela-navy);
+	margin: 0 0 0.5em;
+}
+
+a {
+	color: var(--mela-blue);
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.wrap {
+	width: 100%;
+	max-width: var(--maxw);
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+	background: var(--mela-navy);
+	border-bottom: 1px solid color-mix(in srgb, var(--mela-cream) 18%, transparent);
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+
+.site-header .wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 4.5rem;
+}
+
+.brand img {
+	height: 2.6rem;
+	width: auto;
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+.nav a {
+	color: var(--mela-cream);
+	text-decoration: none;
+	font-family: var(--font-heading);
+	font-weight: 500;
+}
+
+.nav a:hover {
+	color: var(--mela-peach);
+}
+
+/* Keep the topbar CTA beige on its red background (overrides .nav a) */
+.nav a.btn-primary,
+.nav a.btn-primary:hover {
+	color: var(--on-accent);
+}
+
+/* Topbar buttons shouldn't shift on hover */
+.site-header .btn:hover {
+	transform: none;
+}
+
+/* ---------- Burger toggle ---------- */
+.nav-toggle {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0.65rem;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+
+.nav-toggle-bar {
+	display: block;
+	width: 100%;
+	height: 2px;
+	border-radius: 2px;
+	background: var(--mela-cream);
+	transition:
+		transform 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.site-header.nav-open .nav-toggle-bar:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.site-header.nav-open .nav-toggle-bar:nth-child(2) {
+	opacity: 0;
+}
+
+.site-header.nav-open .nav-toggle-bar:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+	display: inline-block;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	text-decoration: none;
+	padding: 0.7rem 1.4rem;
+	border-radius: 999px;
+	border: 2px solid transparent;
+	transition:
+		transform 0.12s ease,
+		background-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn-primary {
+	background: var(--mela-red);
+	color: var(--on-accent);
+}
+
+.btn-primary:hover {
+	background: color-mix(in srgb, var(--mela-red) 88%, black);
+}
+
+.btn-secondary {
+	background: transparent;
+	color: var(--mela-navy);
+	border-color: var(--mela-navy);
+}
+
+.btn-secondary:hover {
+	background: var(--mela-navy);
+	color: var(--mela-cream);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+	position: relative;
+	padding: 4rem 0 3.5rem;
+	background-color: var(--mela-cream);
+	color: var(--mela-navy);
+	text-align: center;
+	overflow: hidden;
+	box-shadow: 0 18px 34px -24px rgba(32, 57, 94, 0.4);
+}
+
+/* Picture from reference/, tinted with cream so the dark text stays readable */
+.hero-bg {
+	position: absolute;
+	inset: 0;
+	background-image: var(--hero-image);
+	background-size: cover;
+	background-position: center;
+	z-index: 0;
+	filter: saturate(1.4) contrast(1.05) brightness(1.03);
+	transform: scale(1.2) translateY(6%);
+	transform-origin: center;
+}
+
+.hero-bg::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: color-mix(in srgb, var(--mela-cream) 26%, transparent);
+}
+
+/* Grain sits above the tinted photo, below the content */
+.hero-grain {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background-image: var(--grain);
+  background-size: 300px 300px;
+	mix-blend-mode: overlay;
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.hero > .wrap {
+	position: relative;
+	z-index: 1;
+}
+
+.hero .logo {
+	width: min(420px, 72%);
+	margin: 0 auto 1.5rem;
+	filter: drop-shadow(0 2px 5px rgba(32, 57, 94, 0.35));
+}
+
+.hero .kicker {
+	font-family: var(--font-heading);
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--mela-red);
+	margin: 0 0 0.75rem;
+	font-size: 0.95rem;
+	text-shadow: 0 1px 3px rgba(32, 57, 94, 0.35);
+}
+
+.hero h1 {
+	color: var(--mela-navy);
+	font-size: clamp(2rem, 5vw, 3.25rem);
+	max-width: 22ch;
+	margin-inline: auto;
+	text-shadow: 0 2px 8px rgba(32, 57, 94, 0.28);
+}
+
+.hero .lede {
+	font-size: 1.2rem;
+	max-width: 52ch;
+	margin-inline: auto;
+	color: var(--muted);
+}
+
+.hero .actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.85rem;
+	margin-top: 1.75rem;
+}
+
+.hero .actions .btn {
+	box-shadow: 0 8px 18px -8px rgba(32, 57, 94, 0.55);
+}
+
+/* ---------- Sections ---------- */
+.section {
+	padding: 1.25rem 0;
+}
+
+/* Big textbox that holds each section's content */
+.box {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: clamp(1.5rem, 4vw, 2.75rem);
+	box-shadow: var(--shadow);
+}
+
+/* Flatten inner cards so they don't read as boxes-inside-a-box */
+.box .schedule,
+.box .price-tile,
+.box .note,
+.box .panel,
+.box .contact {
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+}
+
+.box .schedule::before {
+	display: none;
+}
+
+.box .schedule:hover,
+.box .price-tile:hover,
+.box .note:hover,
+.box .panel:hover,
+.box .contact:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.section-head {
+	margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+	display: inline-block;
+	font-family: var(--font-heading);
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-size: 0.8rem;
+	color: var(--mela-red);
+	margin-bottom: 0.4rem;
+}
+
+.section-head h2 {
+	font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+	margin: 0;
+}
+
+.section-head h2::after {
+	content: '';
+	display: block;
+	width: 3.5rem;
+	height: 4px;
+	border-radius: 2px;
+	background: var(--mela-red);
+	margin-top: 0.7rem;
+}
+
+.lead {
+	max-width: 62ch;
+	font-size: 1.15rem;
+	color: var(--muted);
+}
+
+/* ---------- Two-column editorial layout ---------- */
+.cols {
+	display: grid;
+	gap: 2rem;
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 46rem) {
+	.cols {
+		grid-template-columns: 1fr 1fr;
+		gap: 2.5rem;
+	}
+}
+
+.cols h3 {
+	font-size: 1.3rem;
+	margin-bottom: 1rem;
+}
+
+/* ---------- Schedule list ---------- */
+.schedule {
+	position: relative;
+	overflow: hidden;
+	list-style: none;
+	margin: 0;
+	padding: 0.4rem 1.5rem;
+	background: var(--surface-warm);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.schedule:hover {
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-hover);
+}
+
+/* Red brand underline echoing the section headings */
+.schedule::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 4px;
+	background: var(--mela-red);
+}
+
+.schedule li {
+	display: grid;
+	grid-template-columns: 9rem 1fr;
+	gap: 1rem;
+	align-items: baseline;
+	padding: 0.8rem 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.schedule li:last-child {
+	border-bottom: none;
+}
+
+.schedule .date {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	color: var(--mela-red);
+	white-space: nowrap;
+}
+
+.schedule .desc {
+	color: var(--muted);
+}
+
+/* ---------- Price tiles ---------- */
+.price-grid {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.price-tile {
+	background: var(--surface-warm);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	box-shadow: var(--shadow);
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.price-tile:hover {
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-hover);
+}
+
+.price-tile .amount {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 2rem;
+	line-height: 1;
+	color: var(--mela-navy);
+}
+
+.price-tile .label {
+	color: var(--muted);
+}
+
+.note {
+	margin-top: 1.25rem;
+	max-width: 62ch;
+	color: var(--muted);
+	font-size: 0.98rem;
+	background: var(--surface-warm);
+	border: 1px solid var(--border);
+	border-left: 6px solid var(--mela-red);
+	border-radius: var(--radius);
+	padding: 1rem 1.25rem;
+	box-shadow: var(--shadow);
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.note:hover {
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-hover);
+}
+
+/* ---------- Panel ---------- */
+.panel {
+	background: var(--surface-warm);
+	border: 1px solid var(--border);
+	border-left: 6px solid var(--mela-blue);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+	box-shadow: var(--shadow);
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.panel:hover {
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-hover);
+}
+
+.panel h3 {
+	font-size: 1.15rem;
+	margin-bottom: 0.5rem;
+}
+
+.panel > :first-child {
+	margin-top: 0;
+}
+
+.panel > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+	margin-top: 1.5rem;
+	background: var(--surface-warm);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+	max-width: 34rem;
+	box-shadow: var(--shadow);
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.contact:hover {
+	transform: translateY(-1px);
+	box-shadow: var(--shadow-hover);
+}
+
+.contact h3 {
+	margin-bottom: 0.4rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+	position: relative;
+	margin-top: 0;
+	padding: 2.5rem 0;
+	background: var(--mela-navy);
+	color: var(--mela-cream);
+}
+
+.site-footer a {
+	color: var(--mela-peach);
+}
+
+.site-footer strong {
+	color: var(--mela-cream);
+	font-family: var(--font-heading);
+	font-weight: 500;
+}
+
+.site-footer .wrap {
+	display: grid;
+	gap: 0.4rem;
+}
+
+/* ---------- Tentacle decoration (front page footer) ---------- */
+@property --tentacle-amp {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+
+@property --tentacle-sway {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+
+.tentacle-clip {
+	position: absolute;
+	top: -26rem;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.site-footer .tentacle {
+	position: absolute;
+	right: clamp(0.5rem, 5vw, 5rem);
+	bottom: -1.5rem;
+	width: clamp(72px, 10vw, 128px);
+	height: auto;
+	pointer-events: auto;
+	transform-origin: 50% 100%;
+	--tentacle-amp: 0;
+	transform: rotate(calc(var(--tentacle-amp) * var(--tentacle-sway) * 1deg));
+	animation: tentacle-wave 1.1s ease-in-out infinite;
+	animation-play-state: paused;
+	transition: --tentacle-amp 0.5s ease;
+}
+
+.site-footer .tentacle:hover {
+	--tentacle-amp: 1;
+	animation-play-state: running;
+}
+
+@keyframes tentacle-wave {
+	0%,
+	100% {
+		--tentacle-sway: -5;
+	}
+	50% {
+		--tentacle-sway: 5;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-footer .tentacle,
+	.site-footer .tentacle:hover {
+		animation: none;
+	}
+}
+
+/* ---------- Utilities ---------- */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 46rem) {
+	.site-header .wrap {
+		position: relative;
+		justify-content: space-between;
+		gap: 0.75rem;
+		min-height: 0;
+		padding-block: 0.7rem;
+	}
+
+	.brand img {
+		height: 2.2rem;
+	}
+
+	.nav-toggle {
+		display: flex;
+	}
+
+	.nav {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		display: none;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		padding: 0.5rem 1.25rem 1rem;
+		background: var(--mela-navy);
+		border-bottom: 1px solid color-mix(in srgb, var(--mela-cream) 18%, transparent);
+		box-shadow: 0 20px 28px -20px rgba(0, 0, 0, 0.55);
+	}
+
+	.site-header.nav-open .nav {
+		display: flex;
+	}
+
+	.nav a {
+		padding: 0.75rem 0;
+		border-bottom: 1px solid color-mix(in srgb, var(--mela-cream) 12%, transparent);
+	}
+
+	.nav a:last-child {
+		border-bottom: none;
+	}
+
+	.nav a.btn {
+		order: -1;
+		margin-bottom: 0.5rem;
+		padding: 0.6rem 1.1rem;
+		text-align: center;
+	}
+
+	.hero {
+		padding: 2.5rem 0 2.25rem;
+	}
+
+	.section {
+		padding: 0.9rem 0;
+	}
+
+	.schedule {
+		padding: 0.4rem 1rem;
+	}
+
+	.schedule li {
+		grid-template-columns: 1fr;
+		gap: 0.15rem;
+	}
+
+	.contact,
+	.note {
+		max-width: none;
+	}
+
+	.section-tentacle {
+		padding-bottom: 6rem;
+	}
+}

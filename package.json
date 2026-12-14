@@ -11,6 +11,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/argentum-sans": "^5.3.1",
+    "@fontsource/carlito": "^5.3.1",
     "astro": "^7.4.14"
   }
 }
