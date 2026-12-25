@@ -32,6 +32,10 @@ import Layout from "../layouts/Layout.astro";
         Ilmoittautuminen on nyt auki. Tervetuloa mukaan!
       </p>
 
+      <p class="countdown-cta" id="countdown-cta" hidden>
+        <a class="btn btn-primary" rel="noopener">Ilmoittaudu leirille</a>
+      </p>
+
       <p class="countdown-back">
         <a class="btn btn-secondary" href="/">Takaisin etusivulle</a>
       </p>
@@ -96,6 +100,10 @@ import Layout from "../layouts/Layout.astro";
     margin-top: 1rem;
   }
 
+  .countdown-cta {
+    margin-top: 1.5rem;
+  }
+
   @media (max-width: 46rem) {
     .countdown {
       margin: 1.75rem 0;
@@ -114,36 +122,4 @@ import Layout from "../layouts/Layout.astro";
   }
 </style>
 
-<script>
-  const target = new Date("2027-01-01T00:00:00+02:00").getTime();
-  const el = document.getElementById("countdown");
-  const openNote = document.getElementById("countdown-open");
-
-  const setUnit = (unit, value) => {
-    const node = document.querySelector(`[data-unit="${unit}"]`);
-    if (node) node.textContent = String(value).padStart(2, "0");
-  };
-
-  const tick = () => {
-    const diff = target - Date.now();
-
-    if (diff <= 0) {
-      setUnit("days", 0);
-      setUnit("hours", 0);
-      setUnit("minutes", 0);
-      setUnit("seconds", 0);
-      if (el) el.hidden = true;
-      if (openNote) openNote.hidden = false;
-      return;
-    }
-
-    const seconds = Math.floor(diff / 1000);
-    setUnit("days", Math.floor(seconds / 86400));
-    setUnit("hours", Math.floor((seconds % 86400) / 3600));
-    setUnit("minutes", Math.floor((seconds % 3600) / 60));
-    setUnit("seconds", seconds % 60);
-  };
-
-  tick();
-  setInterval(tick, 1000);
-</script>
+<script is:inline src="/js/registration.js" defer></script>

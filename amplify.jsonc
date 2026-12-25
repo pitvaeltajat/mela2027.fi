@@ -5,5 +5,10 @@
 		"build": "pnpm run build",
 		"output_directory": "dist",
 	},
-	"routes": {},
+	"routes": {
+		// True HTTP 301 at the CDN edge. Amplify routes cannot check the clock,
+		// so this stays commented out while the countdown page must be served.
+		// Enable it after 1.1.2027 (or keep relying on the client-side redirect).
+		// "/ilmoittaudu": { "to": "https://kontti.pitva.fi/mela-2027", "status": 301 },
+	},
 }
